@@ -17,6 +17,11 @@ export async function enviarLancamento(
 ): Promise<EstadoLancamento> {
   const valores = lerValoresLancamento(formData);
 
+  // Inscrições encerradas: vale também para quem ficou com a página aberta desde antes do encerramento.
+  if (!lancamento.inscricoesAbertas) {
+    return { status: "erro", mensagem: lancamento.avisoEncerramento, erros: {}, valores };
+  }
+
   // Campo invisível para pessoas. Se vier preenchido, foi um robô: responde como sucesso e descarta.
   if (String(formData.get("campo_extra") ?? "") !== "") return { status: "recebida", valores };
 

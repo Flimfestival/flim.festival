@@ -75,6 +75,11 @@ botão "Inscrever outro livro" já traz os dados do autor preenchidos. A página
 restam; com as 15 preenchidas, um e-mail novo é recusado pelo banco (migração 18). Os números ficam em
 `lib/lancamento.ts` (`vagasAutores`, `minutosPorAutor`); o 15 também está na migração.
 
+**Inscrições encerradas (24/11/2026).** Com `inscricoesAbertas: false` em `lib/lancamento.ts`, a página
+mostra "Inscrições encerradas" no lugar do formulário, o servidor recusa novos livros (inclusive de
+autores já inscritos), e a programação e as Dúvidas deixam de chamar para a inscrição. Para reabrir,
+troque para `true`.
+
 Os envios ficam na tabela `lancamentos_livros`; a visão **`painel_lancamentos`** mostra um livro por
 linha, com colunas em português (exporte para CSV para planilhas). A comissão também vê os livros na
 aba **Lançamento de livros** da portaria (veja [Portaria](#portaria)). Textos e campos ficam em
@@ -150,7 +155,8 @@ da atividade (deixe vazio para não ter limite). Vale na hora, sem publicar o si
   concurso; as outras atividades continuam abertas. O prazo fica em `lib/programacao.ts`
   (`inscricoesAte`) e pode ser usado em outras atividades.
 
-O concurso de desenho não aparece no formulário: as inscrições dele são feitas em papel.
+O concurso de desenho não aparece no formulário: as inscrições dele foram feitas em papel e já estão
+encerradas, como diz a programação (`concursoDesenho` em `lib/programacao.ts`).
 
 O formulário desativa o concurso que o ano escolhido não pode fazer, e o servidor confere de novo
 ao gravar. As regras ficam em `lib/inscricao.ts` (`restricoesPorAno`).

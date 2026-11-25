@@ -89,14 +89,20 @@ export default function Programacao() {
                   ))}
                 </div>
               )}
-              {dia.id === "dia-12" && (
-                <p className="dia-chamada">
-                  <strong>Lançamento de livros:</strong> autores podem inscrever suas obras para o momento de
-                  lançamento, na Casa de Cultura. São {lancamento.vagasAutores} vagas para autores, com{" "}
-                  {lancamento.minutosPorAutor} minutos para cada um lançar quantos livros quiser.{" "}
-                  <Link href="/lancamento-de-livros">Inscreva seu livro</Link>.
-                </p>
-              )}
+              {dia.id === "dia-12" &&
+                (lancamento.inscricoesAbertas ? (
+                  <p className="dia-chamada">
+                    <strong>Lançamento de livros:</strong> autores podem inscrever suas obras para o momento de
+                    lançamento, na Casa de Cultura. São {lancamento.vagasAutores} vagas para autores, com{" "}
+                    {lancamento.minutosPorAutor} minutos para cada um lançar quantos livros quiser.{" "}
+                    <Link href="/lancamento-de-livros">Inscreva seu livro</Link>.
+                  </p>
+                ) : (
+                  <p className="dia-chamada">
+                    <strong>Lançamento de livros:</strong> os autores inscritos lançam suas obras na Casa de
+                    Cultura, com {lancamento.minutosPorAutor} minutos para cada um. As inscrições estão encerradas.
+                  </p>
+                ))}
               {dia.id === "dia-13" && (
                 <div className="tabela-rolagem">
                   <table className="tabela">
@@ -117,7 +123,7 @@ export default function Programacao() {
                     </tbody>
                   </table>
                   <p className="edital-link">
-                    Inscrições prorrogadas até 21 de novembro, conforme a{" "}
+                    Inscrições encerradas em 21 de novembro, prazo da{" "}
                     <a href={evento.retificacaoEdital} target="_blank" rel="noopener">
                       retificação do edital (PDF)
                     </a>

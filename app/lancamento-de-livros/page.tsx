@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import FormularioLancamento from "@/components/FormularioLancamento";
 import Pagina from "@/components/Pagina";
 import { evento } from "@/lib/evento";
@@ -6,15 +7,17 @@ import { lancamento, regrasLancamento } from "@/lib/lancamento";
 import { metadadosPagina } from "@/lib/site";
 import { lerVagasLancamento } from "@/lib/vagas";
 
+const abertas = lancamento.inscricoesAbertas;
+
 export const metadata: Metadata = metadadosPagina({
   titulo: "Lançamento de livros",
-  descricao: lancamento.descricao,
+  descricao: abertas ? lancamento.descricao : lancamento.descricaoEncerrada,
   caminho: "/lancamento-de-livros",
 });
 
 export default async function PaginaLancamento() {
-  // Lidas a cada visita: a página é dinâmica por causa das vagas.
-  const vagas = await lerVagasLancamento();
+  // Lidas a cada visita enquanto as inscrições estão abertas: a página é dinâmica por causa das vagas.
+  const vagas = abertas ? await lerVagasLancamento() : null;
 
   return (
     <Pagina>
@@ -23,8 +26,8 @@ export default async function PaginaLancamento() {
         <div className="container inscricao-conteudo">
           <div className="section-head inscricao-info">
             <p className="eyebrow eyebrow-blue">Lançamento de livros</p>
-            <h1>Lance seu livro no FLIM</h1>
-            <p className="intro">{lancamento.descricao}</p>
+            <h1>{abertas ? "Lance seu livro no FLIM" : "Lançamento de livros no FLIM"}</h1>
+            <p className="intro">{abertas ? lancamento.descricao : lancamento.descricaoEncerrada}</p>
             <dl className="facts">
               <div>
                 <dt>Data</dt>
@@ -39,9 +42,11 @@ export default async function PaginaLancamento() {
                 <dd>{lancamento.vagasAutores} autores</dd>
               </div>
             </dl>
-            <p className="intro">
-              {regrasLancamento} Inscreva um livro por vez, sempre com o mesmo e-mail.
-            </p>
+            {abertas && (
+              <p className="intro">
+                {regrasLancamento} Inscreva um livro por vez, sempre com o mesmo e-mail.
+              </p>
+            )}
             {vagas !== null && (
               <p className="intro lancamento-vagas">
                 {vagas === 0 ? (
@@ -62,7 +67,23 @@ export default async function PaginaLancamento() {
               Dúvidas? Escreva para <a href={`mailto:${evento.emailContato}`}>{evento.emailContato}</a>.
             </p>
           </div>
-          <FormularioLancamento />
+          {abertas ? (
+            <FormularioLancamento />
+          ) : (
+            <div className="form-card confirmacao">
+              <p className="eyebrow eyebrow-green">Lançamento de livros</p>
+              <h2>Inscrições encerradas</h2>
+              <p>{lancamento.avisoEncerramento}</p>
+              <div className="actions">
+                <Link href="/programacao" className="btn btn-outline">
+                  Ver a programação
+                </Link>
+                <Link href="/" className="btn btn-outline">
+                  Voltar para o site
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </Pagina>

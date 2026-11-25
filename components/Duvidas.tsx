@@ -24,8 +24,9 @@ const perguntas = [
   },
   {
     pergunta: "Sou autor. Posso lançar meu livro no FLIM?",
-    resposta:
-      `Sim. São ${lancamento.vagasAutores} vagas para autores, preenchidas por ordem de inscrição, e cada autor tem ${lancamento.minutosPorAutor} minutos para lançar quantos livros quiser. Inscreva cada obra na página Lançamento de livros (www.festivalflim.com.br/lancamento-de-livros), sempre com o mesmo e-mail. Os lançamentos acontecem no dia 12 de dezembro, na Casa de Cultura de Martins, e a organização entra em contato para confirmar a participação e alinhar horário e formato.`,
+    resposta: lancamento.inscricoesAbertas
+      ? `Sim. São ${lancamento.vagasAutores} vagas para autores, preenchidas por ordem de inscrição, e cada autor tem ${lancamento.minutosPorAutor} minutos para lançar quantos livros quiser. Inscreva cada obra na página Lançamento de livros (www.festivalflim.com.br/lancamento-de-livros), sempre com o mesmo e-mail. Os lançamentos acontecem no dia 12 de dezembro, na Casa de Cultura de Martins, e a organização entra em contato para confirmar a participação e alinhar horário e formato.`
+      : `As inscrições para o lançamento de livros deste ano estão encerradas. Os autores inscritos lançam suas obras no dia 12 de dezembro, na Casa de Cultura de Martins, com ${lancamento.minutosPorAutor} minutos para cada um, e a organização entra em contato com eles para alinhar horário e formato.`,
   },
   {
     pergunta: "Perdi o comprovante. Como baixo de novo?",

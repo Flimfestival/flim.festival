@@ -5,8 +5,15 @@
  */
 
 export const lancamento = {
+  // Inscrições encerradas pela organização em 24/11/2026: a página mostra o aviso no lugar do formulário
+  // e o servidor recusa novos livros, inclusive de quem já estava inscrito. Para reabrir, troque para true.
+  inscricoesAbertas: false,
   descricao:
     "Inscreva sua obra para participar do momento de lançamento de livros do FLIM, no dia 12 de dezembro de 2026, na Casa de Cultura de Martins.",
+  descricaoEncerrada:
+    "Lançamento de livros do FLIM, no dia 12 de dezembro de 2026, na Casa de Cultura de Martins. As inscrições de obras estão encerradas.",
+  avisoEncerramento:
+    "As inscrições para o lançamento de livros estão encerradas. A organização entra em contato com os autores inscritos para alinhar horário e formato.",
   data: "12 de dezembro",
   local: "Casa de Cultura de Martins",
   // Limite de autores (identificados pelo e-mail). O banco confere na hora da inscrição, na migração
