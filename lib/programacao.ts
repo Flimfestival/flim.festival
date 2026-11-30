@@ -33,7 +33,6 @@ export const dias: Dia[] = [
     local: "Mirante do Canto",
     itens: [
       { horario: "16h", titulo: "Início da programação de abertura" },
-      { horario: "17h", titulo: "Teatro Lusíadas", detalhes: ["Inês de Castro: A Rainha Morta."] },
       { horario: "17h15", titulo: "Apresentação musical", detalhes: ["Banda de Música Nair Austero Soares."] },
       {
         horario: "17h30",
@@ -53,8 +52,8 @@ export const dias: Dia[] = [
       { horario: "9h", titulo: "Escola de Música Eliseu Ventania (EMEV)", detalhes: ["Apresentação de 15 minutos."] },
       {
         horario: "9h30",
-        titulo: "Painel: Literatura e identidade",
-        detalhes: ["Academia de Letras e Artes de Martins (ALAM)."],
+        titulo: "Mesa redonda: Mulheres Lendo Mulheres",
+        detalhes: ["60 minutos. Mediação de Ângela Paiva; mais detalhes abaixo."],
         comInscricao: true,
       },
       { horario: "11h10", titulo: "Apresentação cultural", detalhes: ["Luiz Gonzaga (CEPAF), 15 minutos."] },
@@ -74,8 +73,8 @@ export const dias: Dia[] = [
       { horario: "15h", titulo: "Apresentação cultural", detalhes: ["Xaxado, 15 minutos."] },
       {
         horario: "15h15",
-        titulo: "Mesa redonda: Mulheres Lendo Mulheres",
-        detalhes: ["60 minutos. Mediação de Ângela Paiva; mais detalhes abaixo."],
+        titulo: "Painel: Literatura e identidade",
+        detalhes: ["Academia de Letras e Artes de Martins (ALAM)."],
         comInscricao: true,
       },
       {
@@ -158,7 +157,7 @@ export const oficinas: {
       publico: "Professores e mediadores",
     },
     { horario: "14h", titulo: "Poesia", responsaveis: "Manoel Cavalcante" },
-    { horario: "15h30", titulo: "Desenho criativo", responsaveis: "Carlos Careca", publico: "Crianças atípicas" },
+    { horario: "15h30", titulo: "Pintura criativa", responsaveis: "Carlos Careca", publico: "Crianças atípicas" },
   ],
   nota: "Cada oficina tem 25 vagas. As oficinas acontecem ao mesmo tempo que os painéis da Casa de Cultura.",
 };
@@ -172,8 +171,8 @@ export const concursoDesenho = {
   quando: "Realização nas escolas, em data combinada com a organização. Premiação em 12 de dezembro, às 17h.",
 };
 
-// Mesa redonda proposta pelo Mulherio das Letras, Regional Zila Mamede (RN): sábado, 12/12, das 15h15 às
-// 16h15, na Casa de Cultura, entre os painéis da tarde, com 110 vagas (atividade "mesa-redonda").
+// Mesa redonda proposta pelo Mulherio das Letras, Regional Zila Mamede (RN): sábado, 12/12, das 9h30 às
+// 10h30, na Casa de Cultura, abrindo os painéis da manhã, com 110 vagas (atividade "mesa-redonda").
 export const mesaRedonda = {
   titulo: "Mulheres Lendo Mulheres",
   subtitulo: "Leituras, afetos e redes de autoria feminina no Rio Grande do Norte",
@@ -187,14 +186,14 @@ export const mesaRedonda = {
   ],
   organizacao: "Mulherio das Letras, Regional Zila Mamede (RN), e Clube de Leitura Mulheres Lendo Mulheres.",
   duracao: "60 minutos, com perguntas do público.",
-  quando: "Sábado, 12 de dezembro, das 15h15 às 16h15, na Casa de Cultura",
+  quando: "Sábado, 12 de dezembro, das 9h30 às 10h30, na Casa de Cultura",
   // Roteiro de 60 minutos, como na proposta.
   roteiro: [
-    "15h15: abertura e apresentação, com a mediadora.",
-    "15h22: rodada inicial, com as três debatedoras.",
-    "15h40: diálogo sobre rede, autoria e território.",
-    "15h58: perguntas do público.",
-    "16h10: encerramento.",
+    "9h30: abertura e apresentação, com a mediadora.",
+    "9h37: rodada inicial, com as três debatedoras.",
+    "9h55: diálogo sobre rede, autoria e território.",
+    "10h13: perguntas do público.",
+    "10h25: encerramento.",
   ],
   vagas: "110 vagas, com inscrição pelo site, aberta a estudantes e visitantes.",
 };
@@ -214,12 +213,11 @@ export type AtividadeInscricao = {
 // Afonso começam junto com os painéis da Casa de Cultura. Cada pessoa escolhe só uma de cada par.
 // A mesma lista existe no banco (tabela `atividades_simultaneas`); ao mudar aqui, mude lá também.
 export const horariosSimultaneos: [string, string][] = [
-  ["oficina-redacao", "painel-1"],
-  ["oficina-leitura", "painel-1"],
+  ["oficina-redacao", "mesa-redonda"],
   ["oficina-poesia", "painel-3"],
   ["oficina-desenho", "painel-4"],
-  ["oficina-poesia", "mesa-redonda"],
-  ["oficina-desenho", "mesa-redonda"],
+  ["oficina-poesia", "painel-1"],
+  ["oficina-desenho", "painel-1"],
 ];
 
 // Atividades que acontecem no mesmo horário que a atividade informada.
@@ -237,11 +235,11 @@ export const atividadesInscricao: AtividadeInscricao[] = [
     detalhe: "1.000 vagas. Contribuição: 2 kg de alimentos.",
   },
   {
-    id: "painel-1",
+    id: "mesa-redonda",
     grupo: "Sábado, 12 de dezembro · Casa de Cultura",
-    titulo: "Painel: Literatura e identidade",
+    titulo: "Mesa redonda: Mulheres Lendo Mulheres",
     quando: "9h30",
-    detalhe: "Academia de Letras e Artes de Martins (ALAM)",
+    detalhe: "Mediação de Ângela Paiva",
   },
   {
     id: "painel-2",
@@ -258,11 +256,11 @@ export const atividadesInscricao: AtividadeInscricao[] = [
     detalhe: "Marilene Paiva",
   },
   {
-    id: "mesa-redonda",
+    id: "painel-1",
     grupo: "Sábado, 12 de dezembro · Casa de Cultura",
-    titulo: "Mesa redonda: Mulheres Lendo Mulheres",
+    titulo: "Painel: Literatura e identidade",
     quando: "15h15",
-    detalhe: "Mediação de Ângela Paiva",
+    detalhe: "Academia de Letras e Artes de Martins (ALAM)",
   },
   {
     id: "painel-4",
@@ -301,7 +299,7 @@ export const atividadesInscricao: AtividadeInscricao[] = [
   {
     id: "oficina-desenho",
     grupo: "Sábado, 12 de dezembro · Oficinas no Colégio Estadual Almino Afonso",
-    titulo: "Oficina de desenho criativo",
+    titulo: "Oficina de pintura criativa",
     quando: "15h30",
     detalhe: "Carlos Careca · para crianças atípicas",
   },

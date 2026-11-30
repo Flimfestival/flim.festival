@@ -142,7 +142,7 @@ export default function Programacao() {
 
         <article id="mesa-redonda" className="dia">
           <header className="dia-cabecalho">
-            <p className="dia-data">Mesa redonda · Sábado, 12 de dezembro, 15h15 · Casa de Cultura</p>
+            <p className="dia-data">Mesa redonda · Sábado, 12 de dezembro, 9h30 · Casa de Cultura</p>
             <h2>{mesaRedonda.titulo}</h2>
             <p className="dia-local">{mesaRedonda.subtitulo}</p>
           </header>

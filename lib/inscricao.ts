@@ -173,7 +173,7 @@ export type Valores = {
   responsavelNome: string;
   responsavelCpf: string;
   responsavelContato: string;
-  // Marcado quando o estudante é uma criança atípica; libera a oficina de desenho criativo.
+  // Marcado quando o estudante é uma criança atípica; libera a oficina de pintura criativa.
   atipico: boolean;
   consentimento: boolean;
 };

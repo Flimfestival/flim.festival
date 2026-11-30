@@ -417,7 +417,7 @@ function Formulario({ vagas, encerradas, aoRecomecar }: Propriedades & { aoRecom
           <span>
             O participante é uma criança atípica (neurodivergente), por exemplo com autismo (TEA), TDAH
             ou outra condição do neurodesenvolvimento.
-            <small>Libera a oficina de desenho criativo, exclusiva para crianças atípicas.</small>
+            <small>Libera a oficina de pintura criativa, exclusiva para crianças atípicas.</small>
           </span>
         </label>
       </fieldset>

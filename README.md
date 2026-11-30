@@ -142,7 +142,7 @@ da atividade (deixe vazio para não ter limite). Vale na hora, sem publicar o si
 
 - Concurso de redação: do 4º ano do Ensino Fundamental à 3ª série do Nível Médio. A categoria
   (conto, crônica ou dissertação) aparece no formulário conforme o ano escolhido.
-- Oficina de desenho criativo: exclusiva para crianças atípicas. Só fica disponível depois de marcar
+- Oficina de pintura criativa (id `oficina-desenho`; antes "desenho criativo"): exclusiva para crianças atípicas. Só fica disponível depois de marcar
   a caixa "criança atípica" no formulário.
 
 - Concurso de redação: só para estudantes das escolas de Martins (as da lista do formulário). Quem
@@ -163,10 +163,10 @@ ao gravar. As regras ficam em `lib/inscricao.ts` (`restricoesPorAno`).
 
 ### Atividades no mesmo horário
 
-No sábado, 12/12, as oficinas acontecem junto com os painéis: oficina de redação (9h) e oficina de
-estratégias de leitura (10h30) com o painel Literatura e identidade, oficina de poesia e painel
-Escreva, leia... eternize-se, oficina de desenho criativo e painel Povo, natureza e poesia, e a mesa
-redonda (15h15 às 16h15) com as oficinas de poesia e de desenho criativo. Cada
+No sábado, 12/12, as oficinas acontecem junto com os painéis: oficina de redação (9h) com a mesa
+redonda (9h30 às 10h30), oficina de poesia e painel Escreva, leia... eternize-se, oficina de pintura
+criativa e painel Povo, natureza e poesia, e o painel Literatura e identidade (15h15) com as oficinas
+de poesia e de pintura criativa. Cada
 pessoa escolhe só uma de cada par: ao marcar uma, o formulário desativa a outra. O banco confere de
 novo, inclusive quando a pessoa volta depois para acrescentar uma atividade. Os pares ficam em `lib/programacao.ts`
 (`horariosSimultaneos`) e na tabela `atividades_simultaneas` do Supabase; ao mudar, mude nos dois.
@@ -204,6 +204,8 @@ novo, inclusive quando a pessoa volta depois para acrescentar uma atividade. Os 
        às 15h15, painel Povo, natureza e poesia às 16h15 e as oficinas no mesmo horário da mesa.
    18. `20261111120000_limite_autores_lancamento.sql`: no máximo 15 autores no lançamento de livros
        (quem já está inscrito pode incluir mais livros).
+   19. `20261130120000_troca_painel_alam_mesa_redonda.sql`: mesa redonda às 9h30 e painel Literatura e
+       identidade às 15h15, com os novos pares de horário, e a oficina de pintura criativa.
 
    Se usar a CLI do Supabase, `supabase db push` faz os dois.
    Se você já tinha rodado uma versão anterior deste arquivo, rode antes
