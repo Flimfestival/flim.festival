@@ -123,7 +123,7 @@ completo, numa caixa com rolagem, antes da caixinha de aceite. O texto fica em `
 
 | Atividade                         | Vagas      |
 | --------------------------------- | ---------- |
-| Abertura (11/12, Mirante do Canto) | 600       |
+| Abertura (11/12, Mirante do Canto) | 1.000     |
 | Cada um dos 4 painéis (12/12)     | 110        |
 | Mesa redonda (12/12)              | 110        |
 | Cada uma das 4 oficinas (12/12)   | 25         |

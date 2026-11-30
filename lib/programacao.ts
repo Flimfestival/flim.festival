@@ -42,7 +42,7 @@ export const dias: Dia[] = [
         comInscricao: true,
       },
     ],
-    notas: ["Inscrição gratuita para 600 pessoas. Contribuição: 2 kg de alimentos."],
+    notas: ["Inscrição gratuita para 1.000 pessoas. Contribuição: 2 kg de alimentos."],
   },
   {
     id: "dia-12",
@@ -234,7 +234,7 @@ export const atividadesInscricao: AtividadeInscricao[] = [
     grupo: "Sexta, 11 de dezembro · Mirante do Canto",
     titulo: "Abertura com palestra de Bráulio Bessa",
     quando: "A partir das 16h",
-    detalhe: "600 vagas. Contribuição: 2 kg de alimentos.",
+    detalhe: "1.000 vagas. Contribuição: 2 kg de alimentos.",
   },
   {
     id: "painel-1",
