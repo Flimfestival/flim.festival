@@ -323,11 +323,12 @@ As fotos ficam em `public/fotos/` e são cadastradas em `lib/fotos.ts`, junto co
 
 Para trocar uma foto, substitua o arquivo mantendo o mesmo nome e atualize o crédito em `lib/fotos.ts`.
 
-As logos de patrocínio (Faculdade Evolução), apoio (Sesc) e realização (F7 Produções e Programa
+As logos de patrocínio (Faculdade Evolução e Livraria Cultural), apoio (Sesc) e realização (F7 Produções e Programa
 Cultural Câmara Cascudo, com a Secretaria de Estado da Cultura do RN) ficam em `public/parceiros/` e aparecem numa
 faixa clara acima do rodapé, em todas as páginas (`components/Parceiros.tsx`). Os originais estão em
 `public/assets/`; as logos da F7 e da Câmara Cascudo vieram brancas e foram escurecidas para o fundo
-claro, e a do Sesc só teve a margem transparente recortada.
+claro, a da Livraria Cultural veio branca sobre fundo preto e teve o fundo removido e o branco
+escurecido, e a do Sesc só teve a margem transparente recortada.
 As fotos são recortadas e otimizadas automaticamente pelo Next.js.
 
 ## Portaria
