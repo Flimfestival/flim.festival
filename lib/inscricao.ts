@@ -2,7 +2,7 @@
  * Campos e regras do formulário de inscrição de estudantes e visitantes.
  * Usado pela página /inscricao (no navegador) e pela ação que grava os dados (no servidor).
  */
-import { atividadesInscricao, horariosSimultaneos } from "./programacao";
+import { atividadesAtivas, atividadesInscricao, horariosSimultaneos } from "./programacao";
 
 // Ano escolar e, quando houver, a categoria do concurso de redação correspondente.
 export const anosEscolares: { nome: string; categoriaRedacao?: string }[] = [
@@ -289,7 +289,7 @@ export function validar(valores: Valores): Erros {
   }
   if (
     valores.atividades.length === 0 ||
-    valores.atividades.some((id) => !atividadesInscricao.some((atividade) => atividade.id === id))
+    valores.atividades.some((id) => !atividadesAtivas.some((atividade) => atividade.id === id))
   ) {
     erros.atividades = "Marque pelo menos uma atividade.";
   } else if (!erros.anoEscolar) {

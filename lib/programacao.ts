@@ -4,9 +4,8 @@
  * `dias` e `oficinas` alimentam a página /programacao; `atividadesInscricao` são as opções do formulário.
  */
 
-// Temas das palestras, repetidos na agenda e nos destaques.
+// Tema da palestra de Bráulio Bessa, repetido na agenda e nos destaques.
 const temaBraulio = "Poesia que transforma";
-const temaSocorro = "A história que só você pode contar";
 
 export type ItemAgenda = {
   horario: string;
@@ -90,9 +89,9 @@ export const dias: Dia[] = [
       },
       {
         horario: "17h30",
-        titulo: "Palestra com Socorro Acioli",
-        detalhes: [`Tema: ${temaSocorro}.`, "Encerramento da programação na Casa de Cultura."],
-        comInscricao: true,
+        // Cancelada pela palestrante em 03/12/2026: fica na agenda, avisando, para quem tinha se inscrito.
+        titulo: "Palestra com Socorro Acioli: cancelada",
+        detalhes: ["A palestrante cancelou a participação no festival."],
       },
       {
         horario: "20h",
@@ -207,6 +206,9 @@ export type AtividadeInscricao = {
   // Último instante para se inscrever, com o fuso de Martins. Depois dele, a atividade fica fechada no
   // formulário e o servidor recusa a inscrição.
   inscricoesAte?: string;
+  // Atividade cancelada: sai do formulário e da portaria, e o servidor recusa novas inscrições nela. Continua
+  // na lista para o comprovante de quem já estava inscrito mostrar que foi cancelada; o banco não muda.
+  cancelada?: boolean;
 };
 
 // Atividades que acontecem no mesmo horário (sábado, 12/12): as oficinas no Colégio Estadual Almino
@@ -274,6 +276,8 @@ export const atividadesInscricao: AtividadeInscricao[] = [
     grupo: "Sábado, 12 de dezembro · Casa de Cultura",
     titulo: "Palestra com Socorro Acioli",
     quando: "17h30",
+    // Cancelada pela palestrante em 03/12/2026. As inscrições já feitas continuam no banco.
+    cancelada: true,
   },
   {
     id: "oficina-redacao",
@@ -313,6 +317,9 @@ export const atividadesInscricao: AtividadeInscricao[] = [
   },
 ];
 
+// Atividades que ainda aceitam inscrição: as do formulário, da validação e da portaria.
+export const atividadesAtivas = atividadesInscricao.filter((atividade) => !atividade.cancelada);
+
 // Convidados em destaque na página inicial e nos dados estruturados para buscadores.
 // `bio`: mini biografia do cartão. `tema`: tema da palestra, quando houver.
 export const destaques: {
@@ -332,15 +339,6 @@ export const destaques: {
     tema: temaBraulio,
     quando: "Sexta, 11 de dezembro, 17h30",
     local: "Mirante do Canto",
-  },
-  {
-    nome: "Socorro Acioli",
-    papel: "Escritora",
-    bio: "Jornalista de Fortaleza (CE), autora de A cabeça do santo e vencedora do Prêmio Jabuti.",
-    atividade: "Palestra de encerramento",
-    tema: temaSocorro,
-    quando: "Sábado, 12 de dezembro, 17h30",
-    local: "Casa de Cultura",
   },
   {
     nome: "Antônio Francisco",

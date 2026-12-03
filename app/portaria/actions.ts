@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { dentroDoLimite } from "@/lib/limite";
 import { abrirSessao, fecharSessao, senhaCorreta, sessaoValida } from "@/lib/portaria";
-import { atividadesInscricao } from "@/lib/programacao";
+import { atividadesAtivas } from "@/lib/programacao";
 import { clienteSupabase } from "@/lib/supabase";
 
 export type Estudante = {
@@ -52,7 +52,7 @@ async function acesso() {
   return { supabase };
 }
 
-const atividadeValida = (id: string) => atividadesInscricao.some((atividade) => atividade.id === id);
+const atividadeValida = (id: string) => atividadesAtivas.some((atividade) => atividade.id === id);
 const idValido = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 
 // O Supabase devolve no máximo 1.000 linhas por consulta; esta função busca em páginas.

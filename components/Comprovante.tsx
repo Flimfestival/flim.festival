@@ -67,7 +67,7 @@ export default function Comprovante({
           <li key={atividade.id}>
             <strong>{atividade.titulo}</strong>
             <span>
-              {atividade.grupo} · {atividade.quando}
+              {atividade.cancelada ? "Cancelada" : <>{atividade.grupo} · {atividade.quando}</>}
             </span>
           </li>
         ))}

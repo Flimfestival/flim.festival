@@ -26,15 +26,15 @@ import {
   type Perfil,
   type VagasRestantes,
 } from "@/lib/inscricao";
-import { atividadesInscricao, simultaneas } from "@/lib/programacao";
+import { atividadesAtivas, simultaneas } from "@/lib/programacao";
 import { termo } from "@/lib/termo";
 
 const estadoInicial: EstadoInscricao = { status: "inicial" };
 
 // Atividades agrupadas por dia ou local, na ordem do cronograma.
-const grupos = [...new Set(atividadesInscricao.map((atividade) => atividade.grupo))].map((grupo) => ({
+const grupos = [...new Set(atividadesAtivas.map((atividade) => atividade.grupo))].map((grupo) => ({
   titulo: grupo,
-  atividades: atividadesInscricao.filter((atividade) => atividade.grupo === grupo),
+  atividades: atividadesAtivas.filter((atividade) => atividade.grupo === grupo),
 }));
 
 const opcoesPerfil: { valor: Perfil; rotulo: string; detalhe: string }[] = [

@@ -273,6 +273,10 @@ atividades numa linha e apaga a outra em **Table Editor > inscricoes**.
 - As atividades do formulário ficam em `lib/programacao.ts` (`atividadesInscricao`). O `id` de cada
   uma precisa existir também na tabela `atividades` do Supabase. Para incluir uma atividade nova,
   acrescente nos dois lugares; não mude o `id` de uma atividade que já recebeu inscrições.
+- Para cancelar uma atividade sem mexer no banco, marque `cancelada: true` nela: ela sai do formulário e
+  da portaria, o servidor recusa novas inscrições, e o comprovante de quem já estava inscrito mostra
+  "Cancelada". É o caso da palestra de Socorro Acioli, cancelada em 03/12/2026 (as inscrições feitas
+  continuam no banco).
 - A lista de escolas do formulário fica em `lib/inscricao.ts` (`escolas`), com os anos que cada uma
   oferece: ao escolher a escola, o campo de ano mostra só esses anos. Quem estuda em outra escola
   escolhe "Outra escola" e digita o nome. Para incluir uma escola, acrescente na lista.

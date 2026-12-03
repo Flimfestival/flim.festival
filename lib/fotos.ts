@@ -6,7 +6,6 @@
 import type { StaticImageData } from "next/image";
 import antonioFrancisco from "@/public/fotos/convidados/antonio-francisco.jpg";
 import braulioBessa from "@/public/fotos/convidados/braulio-bessa.jpg";
-import socorroAcioli from "@/public/fotos/convidados/socorro-acioli.jpg";
 import criancasLendo from "@/public/fotos/criancas-lendo.jpg";
 
 export const fotos = { criancasLendo };
@@ -15,7 +14,6 @@ export const fotos = { criancasLendo };
 // `posicao` mantém o rosto à vista quando a foto é recortada para caber no cartão.
 export const fotosConvidados: Record<string, { foto: StaticImageData; posicao: string }> = {
   "Bráulio Bessa": { foto: braulioBessa, posicao: "center 20%" },
-  "Socorro Acioli": { foto: socorroAcioli, posicao: "42% 30%" },
   "Antônio Francisco": { foto: antonioFrancisco, posicao: "60% 15%" },
 };
 
@@ -23,7 +21,7 @@ export const creditos: { autor: string; descricao: string; fonte: string; link?:
   {
     autor: "Igor de Melo",
     fonte: "divulgação",
-    descricao: "Bráulio Bessa e Socorro Acioli",
+    descricao: "Bráulio Bessa",
   },
   {
     autor: "Ismail Salad Osman Hajji dirir",

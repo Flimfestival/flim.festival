@@ -143,7 +143,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .eixos p { margin: 0; color: var(--muted); }
 
 /* Convidados em destaque: cartões com as iniciais em uma cor da marca */
-.destaques { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.destaques { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 800px; }
 .convidado { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-align: center; }
 .convidado-foto { position: relative; aspect-ratio: 4 / 5; background: var(--cream); }
 .convidado-texto { padding: 24px 24px 28px; }

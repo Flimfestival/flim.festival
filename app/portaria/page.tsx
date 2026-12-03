@@ -4,7 +4,7 @@ import LoginPortaria from "@/components/LoginPortaria";
 import PainelPortaria from "@/components/PainelPortaria";
 import TopoPortaria from "@/components/TopoPortaria";
 import { portariaConfigurada, sessaoValida } from "@/lib/portaria";
-import { atividadesInscricao } from "@/lib/programacao";
+import { atividadesAtivas } from "@/lib/programacao";
 import { carregarAtividade } from "./actions";
 
 // Painel da comissão: fora do menu, do sitemap e dos buscadores.
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const atividades = atividadesInscricao.map((atividade) => ({
+const atividades = atividadesAtivas.map((atividade) => ({
   id: atividade.id,
   titulo: atividade.titulo,
   rotulo: `${atividade.titulo} (${atividade.grupo.split(" · ")[0]}, ${atividade.quando})`,

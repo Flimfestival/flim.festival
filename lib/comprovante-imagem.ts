@@ -56,7 +56,10 @@ export function dadosDoComprovante(inscricao: Valores): DadosComprovante {
     campos,
     atividades: atividadesInscricao
       .filter((atividade) => inscricao.atividades.includes(atividade.id))
-      .map((atividade) => ({ titulo: atividade.titulo, quando: `${atividade.grupo} · ${atividade.quando}` })),
+      .map((atividade) => ({
+        titulo: atividade.titulo,
+        quando: atividade.cancelada ? "Cancelada" : `${atividade.grupo} · ${atividade.quando}`,
+      })),
     orientacoes,
   };
 }

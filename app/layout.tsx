@@ -20,7 +20,6 @@ export const metadata: Metadata = {
     "Martins RN",
     "festival literário",
     "Bráulio Bessa",
-    "Socorro Acioli",
     "literatura potiguar",
   ],
 };
