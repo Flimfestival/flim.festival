@@ -206,6 +206,8 @@ novo, inclusive quando a pessoa volta depois para acrescentar uma atividade. Os 
        (quem já está inscrito pode incluir mais livros).
    19. `20261130120000_troca_painel_alam_mesa_redonda.sql`: mesa redonda às 9h30 e painel Literatura e
        identidade às 15h15, com os novos pares de horário, e a oficina de pintura criativa.
+   20. `20261207120000_palestra_stenio_gardel.sql`: palestra com Stênio Gardel no sábado às 17h30, no
+       lugar da de Socorro Acioli, sem limite de vagas.
 
    Se usar a CLI do Supabase, `supabase db push` faz os dois.
    Se você já tinha rodado uma versão anterior deste arquivo, rode antes
@@ -276,7 +278,8 @@ atividades numa linha e apaga a outra em **Table Editor > inscricoes**.
 - Para cancelar uma atividade sem mexer no banco, marque `cancelada: true` nela: ela sai do formulário e
   da portaria, o servidor recusa novas inscrições, e o comprovante de quem já estava inscrito mostra
   "Cancelada". É o caso da palestra de Socorro Acioli, cancelada em 03/12/2026 (as inscrições feitas
-  continuam no banco).
+  continuam no banco). No lugar dela entrou a palestra com Stênio Gardel (`palestra-stenio-gardel`), no
+  mesmo horário e com inscrição própria: as inscrições da Socorro não passaram para ela.
 - A lista de escolas do formulário fica em `lib/inscricao.ts` (`escolas`), com os anos que cada uma
   oferece: ao escolher a escola, o campo de ano mostra só esses anos. Quem estuda em outra escola
   escolhe "Outra escola" e digita o nome. Para incluir uma escola, acrescente na lista.

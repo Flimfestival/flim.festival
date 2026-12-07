@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "Martins RN",
     "festival literário",
     "Bráulio Bessa",
+    "Stênio Gardel",
     "literatura potiguar",
   ],
 };

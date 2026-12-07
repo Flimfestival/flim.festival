@@ -89,9 +89,14 @@ export const dias: Dia[] = [
       },
       {
         horario: "17h30",
-        // Cancelada pela palestrante em 03/12/2026: fica na agenda, avisando, para quem tinha se inscrito.
-        titulo: "Palestra com Socorro Acioli: cancelada",
-        detalhes: ["A palestrante cancelou a participação no festival."],
+        // Substitui a palestra de Socorro Acioli, cancelada em 03/12/2026. As inscrições dela não passam
+        // para esta: quem quiser assistir se inscreve de novo.
+        titulo: "Palestra com Stênio Gardel",
+        detalhes: [
+          "Encerramento da programação na Casa de Cultura.",
+          "Substitui a palestra de Socorro Acioli, que foi cancelada. Quem se inscreveu nela precisa se inscrever nesta.",
+        ],
+        comInscricao: true,
       },
       {
         horario: "20h",
@@ -280,6 +285,14 @@ export const atividadesInscricao: AtividadeInscricao[] = [
     cancelada: true,
   },
   {
+    // Substitui a palestra de Socorro Acioli (07/12/2026), com inscrição própria.
+    id: "palestra-stenio-gardel",
+    grupo: "Sábado, 12 de dezembro · Casa de Cultura",
+    titulo: "Palestra com Stênio Gardel",
+    quando: "17h30",
+    detalhe: "Substitui a palestra de Socorro Acioli, cancelada",
+  },
+  {
     id: "oficina-redacao",
     grupo: "Sábado, 12 de dezembro · Oficinas no Colégio Estadual Almino Afonso",
     titulo: "Oficina Dissertar: da ideia ao texto",
@@ -339,6 +352,14 @@ export const destaques: {
     tema: temaBraulio,
     quando: "Sexta, 11 de dezembro, 17h30",
     local: "Mirante do Canto",
+  },
+  {
+    nome: "Stênio Gardel",
+    papel: "Escritor",
+    bio: "Autor de Limoeiro do Norte (CE). Seu romance A palavra que resta fez dele o primeiro brasileiro premiado no National Book Award, nos EUA.",
+    atividade: "Palestra de encerramento",
+    quando: "Sábado, 12 de dezembro, 17h30",
+    local: "Casa de Cultura",
   },
   {
     nome: "Antônio Francisco",
