@@ -92,10 +92,7 @@ export const dias: Dia[] = [
         // Substitui a palestra de Socorro Acioli, cancelada em 03/12/2026. As inscrições dela não passam
         // para esta: quem quiser assistir se inscreve de novo.
         titulo: "Palestra com Stênio Gardel",
-        detalhes: [
-          "Encerramento da programação na Casa de Cultura.",
-          "Substitui a palestra de Socorro Acioli, que foi cancelada. Quem se inscreveu nela precisa se inscrever nesta.",
-        ],
+        detalhes: ["Encerramento da programação na Casa de Cultura."],
         comInscricao: true,
       },
       {
