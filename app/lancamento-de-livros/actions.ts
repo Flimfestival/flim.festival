@@ -33,7 +33,7 @@ export async function enviarLancamento(
   if (!(await dentroDoLimite("lancamento"))) {
     return {
       status: "erro",
-      mensagem: "Muitos envios desta conexão em pouco tempo. Aguarde 10 minutos e envie de novo.",
+      mensagem: "Muitos envios desta conexão em pouco tempo. Aguarde 10 minutos e envie novamente.",
       erros: {},
       valores,
     };
@@ -80,7 +80,7 @@ export async function enviarLancamento(
     console.error("Falha ao gravar o lançamento de livro:", error);
     return {
       status: "erro",
-      mensagem: `Não foi possível enviar agora. Tente de novo em alguns minutos. Se o problema continuar, escreva para ${evento.emailContato}.`,
+      mensagem: `Não foi possível enviar agora. Tente novamente em alguns minutos. Se o problema continuar, escreva para ${evento.emailContato}.`,
       erros: {},
       valores,
     };

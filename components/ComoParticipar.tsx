@@ -30,7 +30,7 @@ export default function ComoParticipar() {
         <div className="participar-acao">
           <LinkInscricao className="btn btn-light">Ir para o formulário</LinkInscricao>
           <p className="participar-comprovante">
-            Já se inscreveu? <Link href="/comprovante">Baixe o comprovante de novo</Link>.
+            Já realizou a inscrição? <Link href="/comprovante">Emita a segunda via do comprovante</Link>.
           </p>
         </div>
       </div>

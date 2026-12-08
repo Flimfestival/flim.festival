@@ -50,8 +50,8 @@ export default async function PaginaInscricao() {
               Escreva para <a href={`mailto:${evento.emailContato}`}>{evento.emailContato}</a>.
             </p>
             <p className="intro">
-              Já se inscreveu e não salvou o comprovante?{" "}
-              <Link href="/comprovante">Baixe o comprovante de novo</Link>.
+              Caso já tenha realizado a inscrição, é possível{" "}
+              <Link href="/comprovante">emitir a segunda via do comprovante</Link>.
             </p>
           </div>
           <FormularioInscricao vagas={vagas} encerradas={encerradas} />

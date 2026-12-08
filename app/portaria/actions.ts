@@ -28,7 +28,7 @@ type Falha = { erro: string };
 
 export async function entrar(_estadoAnterior: Falha | null, formData: FormData): Promise<Falha> {
   if (!(await dentroDoLimite("portaria"))) {
-    return { erro: "Muitas tentativas de entrada desta conexão. Aguarde 15 minutos e tente de novo." };
+    return { erro: "Muitas tentativas de entrada desta conexão. Aguarde 15 minutos e tente novamente." };
   }
   if (!senhaCorreta(String(formData.get("senha") ?? ""))) {
     // A espera torna inviável testar muitas senhas em sequência.
@@ -46,7 +46,7 @@ export async function sair() {
 
 // Confere a sessão e o cliente do banco antes de qualquer leitura ou gravação.
 async function acesso() {
-  if (!(await sessaoValida())) return { erro: "A sessão expirou. Recarregue a página e entre de novo." };
+  if (!(await sessaoValida())) return { erro: "A sessão expirou. Recarregue a página e entre novamente." };
   const supabase = clienteSupabase();
   if (!supabase) return { erro: "O banco de dados não está configurado neste ambiente." };
   return { supabase };
@@ -114,7 +114,7 @@ export async function carregarAtividade(atividade: string): Promise<DadosAtivida
     };
   } catch (falha) {
     console.error("Portaria: falha ao carregar a atividade", falha);
-    return { erro: "Não foi possível carregar os inscritos. Confira a internet e tente de novo." };
+    return { erro: "Não foi possível carregar os inscritos. Verifique a conexão com a internet e tente novamente." };
   }
 }
 
@@ -134,7 +134,7 @@ export async function registrarEntrada(
   const linha = Array.isArray(data) ? data[0] : null;
   if (error || !linha) {
     console.error("Portaria: falha ao registrar entrada", error);
-    return { erro: "Não foi possível registrar a entrada. Confira a internet e tente de novo." };
+    return { erro: "Não foi possível registrar a entrada. Verifique a conexão com a internet e tente novamente." };
   }
   return { hora: String(linha.hora), nova: Boolean(linha.nova) };
 }
@@ -150,7 +150,7 @@ export async function desfazerEntrada(inscricao: string, atividade: string): Pro
     .match({ inscricao_id: inscricao, atividade_id: atividade });
   if (error) {
     console.error("Portaria: falha ao desfazer entrada", error);
-    return { erro: "Não foi possível desfazer a entrada. Tente de novo." };
+    return { erro: "Não foi possível desfazer a entrada. Tente novamente." };
   }
   return { ok: true };
 }

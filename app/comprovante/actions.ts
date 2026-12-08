@@ -53,7 +53,7 @@ export async function consultarInscricao(
   if (!(await dentroDoLimite("consulta"))) {
     return {
       status: "erro",
-      mensagem: "Muitas buscas desta conexão em pouco tempo. Aguarde 10 minutos e tente de novo.",
+      mensagem: "Muitas buscas desta conexão em pouco tempo. Aguarde 10 minutos e tente novamente.",
       erros: {},
       valores,
     };
@@ -79,7 +79,7 @@ export async function consultarInscricao(
     console.error("Falha ao buscar a inscrição:", error);
     return {
       status: "erro",
-      mensagem: `Não foi possível buscar agora. Tente de novo em alguns minutos ou escreva para ${evento.emailContato}.`,
+      mensagem: `Não foi possível buscar agora. Tente novamente em alguns minutos ou escreva para ${evento.emailContato}.`,
       erros: {},
       valores,
     };

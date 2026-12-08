@@ -40,7 +40,7 @@ export async function enviarInscricao(
       erros: {
         atividades: `Inscrições encerradas: ${encerradas
           .map((id) => `${tituloAtividade(id)}, até ${prazoDeInscricao(id)}`)
-          .join("; ")}. Essa atividade foi desmarcada; confira as outras e envie de novo.`,
+          .join("; ")}. Essa atividade foi desmarcada; confira as demais e envie novamente.`,
       },
       valores: { ...valores, atividades: valores.atividades.filter((id) => !encerradas.includes(id)) },
       encerradas,
@@ -50,7 +50,7 @@ export async function enviarInscricao(
   if (!(await dentroDoLimite("inscricao"))) {
     return {
       status: "erro",
-      mensagem: `Muitas inscrições foram enviadas desta conexão em pouco tempo. Aguarde 10 minutos e envie de novo. Escolas que precisam inscrever muitos estudantes podem escrever para ${evento.emailContato}.`,
+      mensagem: `Muitas inscrições foram enviadas desta conexão em pouco tempo. Aguarde 10 minutos e envie novamente. Escolas que precisam inscrever muitos estudantes podem escrever para ${evento.emailContato}.`,
       erros: {},
       valores,
     };
@@ -63,7 +63,7 @@ export async function enviarInscricao(
     console.error("Falha ao gravar inscrição:", erro);
     return {
       status: "erro",
-      mensagem: `Não foi possível enviar a inscrição agora. Tente de novo em alguns minutos. Se o problema continuar, escreva para ${evento.emailContato}.`,
+      mensagem: `Não foi possível enviar a inscrição agora. Tente novamente em alguns minutos. Se o problema continuar, escreva para ${evento.emailContato}.`,
       erros: {},
       valores,
     };
@@ -102,7 +102,7 @@ export async function enviarInscricao(
       status: "erro",
       mensagem: "Algumas atividades escolhidas não têm mais vagas.",
       erros: {
-        atividades: `As vagas acabaram em: ${nomes(esgotadas)}. Essas atividades foram desmarcadas; confira as outras e envie de novo.`,
+        atividades: `As vagas acabaram em: ${nomes(esgotadas)}. Essas atividades foram desmarcadas; confira as demais e envie novamente.`,
       },
       valores: { ...valores, atividades: valores.atividades.filter((id) => !esgotadas.includes(id)) },
       esgotadas,

@@ -29,7 +29,7 @@ const perguntas = [
       : `As inscrições para o lançamento de livros deste ano estão encerradas. Os autores inscritos lançam suas obras no dia 12 de dezembro, na Casa de Cultura de Martins, com ${lancamento.minutosPorAutor} minutos para cada um, e a organização entra em contato com eles para alinhar horário e formato.`,
   },
   {
-    pergunta: "Perdi o comprovante. Como baixo de novo?",
+    pergunta: "Como emitir a segunda via do comprovante de inscrição?",
     resposta:
       "Na página Comprovante (www.festivalflim.com.br/comprovante), informe o nome completo e a data de nascimento do participante, como foram preenchidos na inscrição. Para menores de 18 anos, informe também o CPF do responsável legal.",
   },
