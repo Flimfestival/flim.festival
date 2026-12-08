@@ -356,7 +356,7 @@ export const destaques: {
   {
     nome: "Stênio Gardel",
     papel: "Escritor",
-    bio: "Autor de Limoeiro do Norte (CE). Seu romance A palavra que resta fez dele o primeiro brasileiro premiado no National Book Award, nos EUA.",
+    bio: "Romancista de Limoeiro do Norte (CE). Com A palavra que resta, foi o primeiro brasileiro premiado no National Book Award, nos EUA.",
     atividade: "Palestra de encerramento",
     quando: "Sábado, 12 de dezembro, 17h30",
     local: "Casa de Cultura",
