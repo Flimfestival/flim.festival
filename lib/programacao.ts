@@ -290,7 +290,6 @@ export const atividadesInscricao: AtividadeInscricao[] = [
     grupo: "Sábado, 12 de dezembro · Casa de Cultura",
     titulo: "Palestra com Stênio Gardel",
     quando: "17h30",
-    detalhe: "Substitui a palestra de Socorro Acioli, cancelada",
   },
   {
     id: "oficina-redacao",
